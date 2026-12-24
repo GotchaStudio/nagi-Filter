@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ナギフィルター",
+  "version": "1.0.0",
+  "description": "YouTube・Bluesky・X から政治、ポリコレ論争、対立煽りの話題を消します。判定はすべてブラウザ内で行います。",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "ナギフィルター",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://bsky.app/*",
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": ["words.js", "judge.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

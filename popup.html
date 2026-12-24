@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ナギフィルター</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --sub: light-dark(#59616b, #a4acb6); --accent: light-dark(#0b7285, #4fc3d5); }
+  body { width: 340px; margin: 0; padding: 14px 16px; box-sizing: border-box; font: 13px/1.6 system-ui, "Yu Gothic UI", sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 15px; margin: 0; }
+  h2 { font-size: 12px; margin: 0 0 4px; color: var(--sub); font-weight: 600; }
+  section { border-top: 1px solid var(--line); padding: 10px 0; }
+  label { cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--accent); margin: 0 4px 0 0; vertical-align: -2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .pick { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+  select, textarea { font: inherit; border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; }
+  textarea { width: 100%; box-sizing: border-box; height: 48px; resize: vertical; }
+  #status { margin: 4px 0 10px; color: var(--sub); }
+  #recent { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow-y: auto; }
+  #recent li { padding: 5px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  #recent small { display: block; color: var(--sub); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ナギフィルター</h1>
+  <label><input type="checkbox" id="enabled">有効</label>
+</header>
+<p id="status"></p>
+
+<section>
+  <h2>消す話題</h2>
+  <div class="row">
+    <label><input type="checkbox" data-group="categories" value="politics">政治</label>
+    <label><input type="checkbox" data-group="categories" value="polcor">ポリコレ・ジェンダー論争</label>
+    <label><input type="checkbox" data-group="categories" value="ragebait">対立煽り・炎上</label>
+  </div>
+</section>
+
+<section>
+  <h2>使うサイト</h2>
+  <div class="row">
+    <label><input type="checkbox" data-group="sites" value="youtube">YouTube</label>
+    <label><input type="checkbox" data-group="sites" value="bluesky">Bluesky</label>
+    <label><input type="checkbox" data-group="sites" value="x">X（Twitter）</label>
+  </div>
+</section>
+
+<section>
+  <label class="pick">強さ
+    <select id="threshold">
+      <option value="3">ゆるめ</option>
+      <option value="2">ふつう</option>
+      <option value="1">つよめ（巻き込み多め）</option>
+    </select>
+  </label>
+  <label class="pick">消し方
+    <select id="mode">
+      <option value="remove">完全に消す</option>
+      <option value="fold">1行に折りたたむ</option>
+    </select>
+  </label>
+</section>
+
+<section>
+  <label><h2>必ず消す言葉・アカウント名（改行か「、」区切り）</h2><textarea id="block"></textarea></label>
+  <label><h2>消さない言葉・アカウント名</h2><textarea id="allow"></textarea></label>
+</section>
+
+<section>
+  <h2>このタブで消したもの</h2>
+  <ul id="recent"></ul>
+</section>
+<script src="words.js"></script>
+<script src="judge.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

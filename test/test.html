@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>判定テスト</title>
+<h1>判定テスト（ふつう設定）</h1>
+<pre id="out"></pre>
+<script src="../words.js"></script>
+<script src="../judge.js"></script>
+<script>
+const HIDE = [
+  '自民党の新しい法案について', '参院選の結果まとめ', '高市総理が会見', 'トランプ大統領の発言が話題', 'トランプの関税で政府が対応',
+  '最近のゲームはポリコレに配慮しすぎ', 'またツイフェミが騒いでる', '弱者男性の現実', '企業の多様性方針に差別だと声',
+  '【悲報】人気店、炎上', '批判殺到の新CM', '子持ち様が急に休んだ', 'これだから日本は…', '老害すぎる客の末路',
+  'Trump and the election', 'Why Hollywood went from fun to woke agenda', 'this is pure ragebait', 'ＬＧＢＴとジェンダーの議論',
+];
+const KEEP = [
+  'デモ版を公開しました！ぜひ遊んでください', '今日はトランプで大富豪した', '左翼手がファインプレー', 'フェミニンなコーデ',
+  '他社との差別化が大事', 'サーバーの保守点検のお知らせ', '新作ゲームの実況 Part3', 'I woke up early today', 'Star Wars marathon',
+  '人気投票の結果発表', 'ガザニアが咲いた', '国会図書館で調べもの', '猫がかわいすぎる', '安倍晴明ゆかりの神社', 'ボス戦で発狂モードに入った',
+  '私はトランスジェンダーです。今日もいい天気', 'award-winning software', '自作ゲームの進捗です #gamedev', 'カメラのマウントアダプタを買った',
+  'ロシアンブルーの子猫', '選挙カーのプラモデル', 'Godot 4 でシェーダーを書いた',
+];
+const judge = nagiCreateJudge(nagiMergeSettings());
+const bad = [];
+for (const t of HIDE) if (!judge(t)) bad.push(`見逃し: ${t}`);
+for (const t of KEEP) { const h = judge(t); if (h) bad.push(`誤判定: ${t} [${h.words}]`); }
+const own = nagiCreateJudge(nagiMergeSettings({ block: 'ネタバレ', allow: '町内会' }));
+if (!own('ネタバレ注意')) bad.push('追加した言葉が効かない');
+if (own('町内会と自民党')) bad.push('消さない言葉が効かない');
+const off = nagiCreateJudge(nagiMergeSettings({ categories: { politics: false } }));
+if (off('自民党')) bad.push('話題のオフが効かない');
+document.getElementById('out').textContent =
+  `${HIDE.length + KEEP.length + 3} 件中 ${bad.length} 件失敗\n${bad.join('\n')}`;
+</script>
+</html>

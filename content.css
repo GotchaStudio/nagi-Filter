@@ -1,0 +1,16 @@
+[data-nagi="remove"] {
+  display: none !important;
+}
+
+[data-nagi="fold"] > * {
+  display: none !important;
+}
+
+[data-nagi="fold"]::before {
+  content: attr(data-nagi-label);
+  display: block;
+  padding: 8px 12px;
+  font: 12px/1.5 sans-serif;
+  color: #8a8f98;
+  cursor: pointer;
+}
